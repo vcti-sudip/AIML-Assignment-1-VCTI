@@ -1,0 +1,24 @@
+services:
+  backend:
+    build:
+      context: .
+      target: backend
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    environment:
+      MODEL_PATH: /app/models/random_forest.pkl
+    volumes:
+      - ./notebooks/random_forest.pkl:/app/models/random_forest.pkl:ro
+
+  frontend:
+    build:
+      context: .
+      target: frontend
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: http://backend:8000
+    depends_on:
+      - backend
