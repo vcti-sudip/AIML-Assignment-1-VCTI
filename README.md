@@ -2,7 +2,7 @@
 
 ### Wanna use it ?
 ```
-https://callifornia-house-price-pred.streamlit.app/
+"https://callifornia-house-price-pred.streamlit.app/"
 ```
 
 A Docker-ready house-price application with two services:
